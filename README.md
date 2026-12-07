@@ -82,7 +82,3 @@ https://your-public-trackr-domain.com/api/gmail/push?token=YOUR_WEBHOOK_TOKEN
 ```
 
 The Gmail connection flow will call `users.watch` when `GOOGLE_PUBSUB_TOPIC` is present. Gmail watches expire and should be renewed periodically in a production deployment.
-
-## Important privacy note
-
-This is a portfolio project. If you release Trackr publicly, use a proper encrypted database or secrets store for refresh tokens rather than storing them in `data.json`, add user accounts so each user has isolated data, complete Google's OAuth verification requirements as applicable, and implement a production security/privacy review.
