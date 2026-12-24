@@ -1,0 +1,15 @@
+TRACKR - BUILD AND LAUNCH
+
+1. Extract the complete ZIP.
+2. Open the Trackr-Native folder.
+3. Double-click build-windows.bat.
+4. Wait for BUILD SUCCESSFUL.
+5. The script creates publish-update inside Trackr-Native and opens the updated Trackr.exe.
+
+The executable is:
+Trackr-Native\publish-update\Trackr.exe
+
+IMPORTANT:
+- Keep the entire publish-update folder together. Do not move only Trackr.exe.
+- Keep your existing Trackr folder as a backup until the updated app opens correctly.
+- Your personal Trackr data and Gmail tokens are stored separately under your Windows LocalAppData folder; do not delete them.
