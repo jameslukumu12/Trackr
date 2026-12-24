@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>Trackr</AssemblyName>
+    <ApplicationIcon>Assets\Trackr.ico</ApplicationIcon>
+    <RootNamespace>Trackr.Native</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Google.Apis.Gmail.v1" Version="1.79.0.4352" />
+    <PackageReference Include="Google.Apis.Auth" Version="1.79.0" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="data.json" CopyToOutputDirectory="PreserveNewest" />
+    <Resource Include="Assets\Trackr.png" />
+    <Resource Include="Assets\Trackr.ico" />
+  </ItemGroup>
+</Project>
