@@ -1,84 +1,51 @@
-# Trackr.
+# Trackr
 
-**Your career search, organised.**
+**A career application tracker built to keep the job search organised.**
 
-Trackr is a portfolio-ready graduate/internship application tracker with a CRM-style pipeline, dashboard analytics, interview/contact/document views, and intelligent email-driven stage updates.
+Trackr brings job and internship applications, recruitment emails, interviews, contacts and supporting documents into one place. The project has an original local web prototype and a newer native Windows desktop version.
 
-## Run it
+## What Trackr is designed to do
 
-You only need Node.js (Node 18+ recommended).
+- Track applications through Saved, Applying, Applied, Assessment, Interview, Final Stage, Offer and Rejected.
+- Keep role details, application dates, deadlines, notes and employer information together.
+- Connect to Gmail using OAuth and read-only access to identify recruitment updates.
+- Review uncertain email classifications before changing an application's status.
+- Track interviews, contacts and documents alongside applications.
+- Show pipeline statistics and application progress.
 
-```bash
-node server.js
-```
+## Current repository contents
 
-Then open:
+The files at the repository root are the original Node.js / HTML / CSS / JavaScript prototype. The newer Windows desktop application is built with C#, .NET 8 and WPF. Its complete source has not yet been added to this repository revision, so the current root-level code should be treated as the earlier prototype rather than the latest desktop build.
 
-```text
-http://localhost:3000
-```
+## Run the web prototype
 
-No `npm install` is required.
+Requirements: Node.js 18 or later.
 
-## What works immediately
+1. Clone the repository.
+2. Copy .env.example to .env if you plan to configure the Gmail web OAuth flow.
+3. Run:
 
-- Dashboard and application statistics
-- Add, update and delete applications
-- Pipeline stages: Saved → Applying → Applied → Assessment → Interview → Final Stage → Offer / Rejected
-- Contacts, documents, interviews and analytics views
-- Persistent local JSON storage (`data.json`)
-- Email intelligence demo: paste a recruitment email and Trackr detects application confirmations, assessments, interviews, final stages, offers and rejections
-- High-confidence messages automatically update matching applications
-- Review queue support for uncertain email classifications
+    node server.js
 
-## Real Gmail connection
+Then open http://localhost:3000.
 
-Trackr includes a real Gmail OAuth + Gmail API implementation without external npm packages.
+No external npm packages are required for the prototype.
 
-Create a Google Cloud OAuth 2.0 Web Client and enable the Gmail API. Then set these environment variables before running Trackr:
+## Gmail integration
 
-```bash
-GOOGLE_CLIENT_ID="your-client-id"
-GOOGLE_CLIENT_SECRET="your-client-secret"
-GOOGLE_REDIRECT_URI="http://localhost:3000/api/gmail/callback"
-node server.js
-```
+The prototype supports a Google OAuth client and the Gmail API. It requires a Google Cloud project with the Gmail API enabled and OAuth client values configured locally.
 
-On Windows Command Prompt:
+Keep OAuth client secrets and tokens private. Trackr's Gmail integration is intended to use read-only access; never commit personal inbox data, refresh tokens or OAuth client JSON to source control.
 
-```bat
-set GOOGLE_CLIENT_ID=your-client-id
-set GOOGLE_CLIENT_SECRET=your-client-secret
-set GOOGLE_REDIRECT_URI=http://localhost:3000/api/gmail/callback
-node server.js
-```
+## Technology
 
-In your Google OAuth client, add this authorised redirect URI:
+- Original prototype: JavaScript, Node.js, HTML and CSS.
+- Native desktop version: C#, .NET 8 and WPF.
+- Email integration: Gmail API and OAuth 2.0.
+- Prototype storage: local JSON data.
 
-```text
-http://localhost:3000/api/gmail/callback
-```
+## Security
 
-Then open Trackr → **Email Sync** → **Connect Gmail**.
+Local data and secrets should stay on the developer's machine. The repository excludes local runtime data, environment files, OAuth credentials, tokens, build output and published executables using .gitignore.
 
-Trackr requests the read-only Gmail scope and keeps OAuth tokens server-side in `data.json`.
-
-## Live Gmail push updates (optional production setup)
-
-For true push notifications rather than manual syncing, Gmail uses Google Cloud Pub/Sub.
-
-Set:
-
-```bash
-GOOGLE_PUBSUB_TOPIC="projects/YOUR_PROJECT/topics/trackr-gmail"
-PUBLIC_BASE_URL="https://your-public-trackr-domain.com"
-WEBHOOK_TOKEN="choose-a-random-secret"
-```
-
-Configure your Pub/Sub push subscription endpoint as:
-
-```text
-https://your-public-trackr-domain.com/api/gmail/push?token=YOUR_WEBHOOK_TOKEN
-```
-
-The Gmail connection flow will call `users.watch` when `GOOGLE_PUBSUB_TOPIC` is present. Gmail watches expire and should be renewed periodically in a production deployment.
+The native Windows source will be added here as a separate project directory so the original prototype can remain available for reference.

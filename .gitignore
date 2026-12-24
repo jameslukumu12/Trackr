@@ -1,0 +1,32 @@
+# User-specific Trackr data and connected-account credentials
+**/data.json
+**/google-oauth-client.json
+**/GoogleOAuthTokens/
+**/*OAuthTokens/
+
+# Environment files and secrets
+.env
+.env.*
+!.env.example
+*.pfx
+*.pem
+*.key
+
+# .NET / Visual Studio build output
+**/bin/
+**/obj/
+.vs/
+**/publish/
+**/publish-*/
+*.user
+*.suo
+*.pdb
+*.dll
+*.exe
+*.msix
+*.appx
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+*.swp
